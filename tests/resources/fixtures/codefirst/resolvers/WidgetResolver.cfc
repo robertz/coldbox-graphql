@@ -1,0 +1,7 @@
+component {
+
+	string function shelfCode( required any source ){
+		return lcase( replace( arguments.source.getName(), " ", "-", "all" ) );
+	}
+
+}

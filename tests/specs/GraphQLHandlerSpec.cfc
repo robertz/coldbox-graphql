@@ -52,6 +52,23 @@ component extends="testbox.system.BaseSpec" {
 				expect( body.errors[ 1 ] ).toHaveKey( "message" );
 			} );
 
+			it( "returns a 400 when 'variables' isn't an object", function(){
+				var httpResult = postGraphQL( serializeJSON( { "query" : "{ meta { version } }", "variables" : "id=7" } ) );
+
+				expect( httpResult.statusCode ).toInclude( "400" );
+
+				var body = deserializeJSON( httpResult.fileContent );
+				expect( body.errors[ 1 ].message ).toInclude( "variables" );
+			} );
+
+			it( "leaves 'errors' out of a response that has none, as the GraphQL spec asks", function(){
+				var httpResult = postGraphQL( serializeJSON( { "query" : "{ meta { version } }" } ) );
+
+				var body = deserializeJSON( httpResult.fileContent );
+				expect( structKeyExists( body, "errors" ) ).toBeFalse();
+				expect( body.data.meta.version ).toBe( "1.0.0" );
+			} );
+
 			it( "treats a non-string 'operationName' as not provided rather than crashing", function(){
 				var httpResult = postGraphQL( serializeJSON( { "query" : "{ meta { version } }", "operationName" : [ "a", "b" ] } ) );
 

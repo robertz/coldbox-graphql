@@ -1,0 +1,100 @@
+scalar DateTime
+
+type Maker {
+	name: String!
+}
+
+input MakerDetails {
+	name: String!
+}
+
+"""Where a widget is in its life."""
+enum Status {
+	ACTIVE
+	PAUSED
+	RETIRED
+}
+
+type Tag {
+	label: String
+}
+
+input TagInput {
+	label: String
+}
+
+"""A thing we sell."""
+type Widget {
+	"""When it was first saved."""
+	createdAt: DateTime
+	active: Boolean
+	id: ID
+	maker: Maker
+	makerId: Float
+	"""What it's called on the shelf."""
+	name: String!
+	price: Float
+	related: [Tag!]
+	soldAt: DateTime
+	status: Status
+	stock: Int
+	tags: [Tag!]
+	"""Use name."""
+	title: String @deprecated( reason: "Use name" )
+	cost: Float
+	label( status: Status! = ACTIVE ): String
+	madeBy: Maker
+	"""The name, as a URL would have it."""
+	slug(
+		"""What goes between the words."""
+		separator: String! = "-"
+	): String
+}
+
+"""A thing we sell."""
+input WidgetInput {
+	active: Boolean
+	id: ID
+	labels: [TagInput!]
+	maker: MakerDetails
+	makerId: Float
+	"""What it's called on the shelf."""
+	name: String!
+	price: Float
+	related: [TagInput!]
+	soldAt: DateTime
+	status: Status
+	stock: Int
+	tags: [String!]
+	"""Use name."""
+	title: String
+}
+
+type Query {
+	profile: String
+	secrets: String
+	greet( name: String! ): String
+	ping: String
+	echoed( word: String ): String
+	fromMakers( makerIds: [Int!]! ): [Widget!]!
+	soldSince( since: DateTime! ): String
+	tagged( tag: String ): String
+	whoAmI: String
+	"""One widget by id."""
+	widget( id: ID! ): Widget
+	widgets( limit: Float! = 2 ): [Widget!]!
+	"""Widgets in one state."""
+	widgetsByStatus(
+		"""Which state."""
+		status: Status! = ACTIVE
+		order: String! = "name"
+		reverse: Boolean! = false
+	): String @deprecated( reason: "Use widgets." )
+}
+
+type Mutation {
+	fail: String
+	describeInput( input: WidgetInput! ): [String!]!
+	renameWidget( id: ID!, name: String! ): Widget
+	saveWidget( input: WidgetInput! ): String!
+}

@@ -25,7 +25,7 @@ component {
 	this.author             = "Robert Zehnder";
 	this.webURL              = "";
 	this.description        = "Schema-agnostic GraphQL server module wrapping graphql-java.";
-	this.version             = "0.1.0";
+	this.version             = "0.2.0";
 
 	// ColdBox module conventions
 	this.cfmapping           = "coldbox-graphql";
@@ -39,18 +39,31 @@ component {
 	function configure(){
 
 		settings = {
-			// Required: array of paths (files, directories, or wildcard globs) to .graphqls SDL files.
+			// Paths (files, directories, or wildcard globs) to .graphqls SDL files. Required
+			// unless modelPaths or servicePaths generates the schema.
 			schemaPaths          : [],
-			// Required: WireBox package resolvers live under, e.g. "models.resolvers".
+			// WireBox package resolvers live under, e.g. "models.resolvers".
 			// Convention: {resolverBasePackage}.{TypeName}Resolver, method {fieldName}().
 			resolverBasePackage  : "models.resolvers",
+			// Packages of classes marked @graphqlType / @graphqlInput / @graphqlEnum (code-first).
+			modelPaths           : [],
+			// Packages of classes whose functions are marked @graphqlQuery / @graphqlMutation.
+			servicePaths         : [],
 			// HTTP path the GraphQL endpoint is exposed at.
 			basePath             : "/graphql",
 			// Whether introspection (__schema/__type) is enabled. Default true; set explicitly in prod.
 			enableIntrospection  : true,
 			// Optional WireBox mapping name of a CFC that returns an array of prebuilt
 			// graphql.schema.GraphQLScalarType instances, invoked once at schema-build time.
-			customScalarProvider : ""
+			customScalarProvider : "",
+			// { ScalarName : { serialize, parseValue, parseLiteral? } } of closures.
+			scalars              : {},
+			// { name : ( keys, context ) => values } batch loaders.
+			loaders              : {},
+			// true, or ( detail ) => message: what a client is told when a resolver throws.
+			maskErrors           : false
+			// Also: authorizer, onError, instanceFactory (functions) and maxQueryDepth,
+			// maxQueryComplexity (whole numbers) — unset unless given. See README.
 		};
 
 		// Wire the GraphQL engine as a WireBox singleton. Construction itself (schema
