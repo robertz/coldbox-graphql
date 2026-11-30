@@ -1,0 +1,11 @@
+/** A gear, declared with BoxLang annotations. */
+@graphqlType
+@graphqlInput( "GearIn" )
+class accessors="true" {
+
+	@graphqlId
+	property name="id" type="numeric";
+
+	property name="teeth" type="integer" required="true";
+
+}

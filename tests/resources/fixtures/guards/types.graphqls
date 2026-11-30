@@ -1,0 +1,10 @@
+# Account and Payroll written by hand, for a service built without modelPaths.
+type Account {
+	owner: String
+	balance: Float
+}
+
+type Payroll {
+	total: Float
+	period: String
+}

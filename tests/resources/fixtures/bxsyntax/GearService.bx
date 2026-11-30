@@ -1,0 +1,12 @@
+class {
+
+	@graphqlQuery
+	@graphqlReturns( "[Gear!]!" )
+	array function gears( numeric limit = 1 ){
+		var gear = new Gear();
+		gear.setId( 1 );
+		gear.setTeeth( 12 );
+		return [ gear ];
+	}
+
+}
